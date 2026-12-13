@@ -1,0 +1,10 @@
+# Shared dependencies for the notebook and Streamlit dashboard.
+# Compatible ranges; exact environment has not yet been frozen.
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
+streamlit>=1.35,<2
+matplotlib>=3.8,<4
+duckdb>=1.0,<2
+scipy>=1.12,<2
+notebook>=7,<8
