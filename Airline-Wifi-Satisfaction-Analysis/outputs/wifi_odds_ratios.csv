@@ -1,0 +1,6 @@
+feature,coefficient,wifi_rating,odds_ratio
+categorical__Inflight wifi service_1,-1.6194361314986823,1,1.315125393827098
+categorical__Inflight wifi service_2,-1.852092635965509,2,1.042139189035549
+categorical__Inflight wifi service_3,-1.8933681491047738,3,1.0
+categorical__Inflight wifi service_4,-0.3489913680363964,4,4.68505090457244
+categorical__Inflight wifi service_5,5.1699121555446625,5,1168.2711724670976
