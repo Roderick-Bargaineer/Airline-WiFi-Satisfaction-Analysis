@@ -84,7 +84,7 @@ with left:
             "Ratings updated": s["affected"],
         })
     comparison = pd.DataFrame(rows).set_index("Target Wi-Fi rating")
-    st.bar_chart(comparison[["Baseline (%)", "Scenario (%)"]])
+    st.bar_chart(comparison[["Baseline (%)", "Scenario (%)"]], stack=False, y_label="Predicted satisfaction (%)")
     st.dataframe(comparison.round(2), use_container_width=True)
 with right:
     st.subheader("Observed rating distribution")
