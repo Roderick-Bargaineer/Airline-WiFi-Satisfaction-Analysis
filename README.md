@@ -1,5 +1,3 @@
-# Airline-WiFi-Satisfaction-Analysis
-Customer product analysis evaluating inflight Wi-Fi, passenger satisfaction, customer segmentation and predictive modeling using Python, SQL and Tableau.
 # Inflight Wi-Fi & Customer Experience Analysis
 
 **Author:** Roderick Bargaineer  
@@ -18,9 +16,26 @@ This independent portfolio project evaluates the relationship between inflight W
 - Measure the predictive contribution of Wi-Fi ratings using logistic regression.
 - Communicate actionable insights through an executive dashboard.
 
-## Executive Dashboard
+## Executive dashboard
 
-![Inflight Wi-Fi Dashboard](wifi_dashboard.png)
+The Tableau dashboard was developed to summarize survey KPIs, satisfaction trends, customer segments and model performance. The dashboard image and packaged Tableau workbook are not yet included in this repository. The supporting [analytical outputs](Airline-Wifi-Satisfaction-Analysis/outputs) are available below.
+
+## Project files
+
+- [Jupyter analysis notebook](Airline-Wifi-Satisfaction-Analysis/notebooks/Wifi_Satisfaction_Analysis.ipynb) — Python exploration, DuckDB SQL, statistical tests, logistic regression and export code, with saved results.
+- [Customer segment opportunities](Airline-Wifi-Satisfaction-Analysis/outputs/customer_opportunities.csv)
+- [Wi-Fi rating thresholds](Airline-Wifi-Satisfaction-Analysis/outputs/wifi_rating_thresholds.csv)
+- [Model performance](Airline-Wifi-Satisfaction-Analysis/outputs/model_performance.csv)
+- [Adjusted odds ratios](Airline-Wifi-Satisfaction-Analysis/outputs/wifi_odds_ratios.csv)
+
+## Reproduce the analysis
+
+1. Clone this repository and enter the `Airline-Wifi-Satisfaction-Analysis` subfolder.
+2. Install Python and the required libraries: `python -m pip install notebook pandas numpy matplotlib duckdb scipy scikit-learn`.
+3. Run `jupyter notebook` and open `notebooks/Wifi_Satisfaction_Analysis.ipynb`.
+4. Run the notebook cells in order. The notebook reads `../Data/train.csv` and `../Data/test.csv` relative to its notebook directory and writes analytical outputs to `../outputs`.
+
+The saved notebook records Python 3.14.5; exact results may vary with library versions. Full rerun verification is outstanding.
 
 ## Key Performance Indicators
 
@@ -66,13 +81,13 @@ Business travelers in Business class and personal travelers in Economy account f
 
 ### 3. Statistical Analysis
 
-A chi-square test of independence identified a statistically significant association between inflight Wi-Fi ratings and passenger satisfaction.
+A chi-square test of independence identified a statistically significant association between inflight Wi-Fi ratings and passenger satisfaction (chi-square = 24,816.15, 4 degrees of freedom, p < 0.001; minimum expected cell count = 4,770.74).
 
 Cramér's V of 0.4962 indicates a substantial association between the two variables within the analyzed sample.
 
 ### 4. Predictive Modeling
 
-Two regularized logistic regression models were developed to evaluate the incremental predictive contribution of Wi-Fi ratings.
+Two regularized logistic regression models were developed to evaluate the incremental predictive contribution of Wi-Fi ratings. Both used the same training sample (100,801 records) and held-out test sample (25,163 records). Numerical predictors were median-imputed and standardized; categorical predictors were imputed and one-hot encoded. Preprocessing and model fitting were performed on the training sample. The saved notebook reports zero overlapping IDs between the original training and test files.
 
 | Performance Metric | Without Wi-Fi | With Wi-Fi |
 |---|---:|---:|
@@ -107,12 +122,12 @@ Including Wi-Fi ratings improved reported test-set prediction accuracy by approx
 
 ## Data Source and Limitations
 
-This project uses the publicly available Kaggle Airline Passenger Satisfaction dataset.
+This project uses the publicly available Kaggle Airline Passenger Satisfaction dataset. [Reference Kaggle notebook by Anubhav Goyal](https://www.kaggle.com/code/anubhavgoyal10/airline-passenger-satisfaction-knn) was used to locate the data; the Wi-Fi analysis notebook linked above is the separate portfolio analysis. The downloaded reference notebook is not original portfolio work. Dataset and reference-notebook redistribution permissions have not been independently verified.
 
 The dataset contains unusually strong satisfaction patterns at certain Wi-Fi ratings. These patterns may reflect survey design, data construction or other unobserved factors and should be investigated before applying findings to real-world airline operations.
 
 The models use post-flight survey information and are intended for retrospective analysis rather than pre-flight prediction.
 
-Final training/testing overlap and reproducibility checks should be completed before operational use.
+Saved notebook outputs report zero overlapping training/testing IDs. The published model-performance CSV agrees with the reported accuracy and ROC AUC. These are checks of saved outputs, not an independent rerun. Very large adjusted odds ratios and near-deterministic patterns in some segments warrant investigation for possible separation or dataset construction artifacts before operational use.
 
 This analysis demonstrates statistical and predictive associations, not causal relationships. It is an independent portfolio project and does not represent official American Airlines data, conclusions or recommendations.
