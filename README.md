@@ -8,6 +8,10 @@
 
 This independent portfolio project evaluates the relationship between inflight Wi-Fi service quality and overall passenger satisfaction. The analysis identifies customer segments with product improvement opportunities and measures the incremental predictive value of inflight connectivity ratings.
 
+[**Launch the interactive dashboard ↗**](https://airline-wifi-satisfaction-analysis-ph8infkpdxibyxogygv2ls.streamlit.app/)
+
+Explore customer segments and compare baseline and scenario satisfaction estimates in the hosted Streamlit app. This is an independent, non-causal survey scenario analysis, not an official airline forecast.
+
 ## Executive summary
 
 | Survey coverage | Predictive value of Wi-Fi | Customer opportunity |
@@ -38,7 +42,7 @@ python -m streamlit run app.py
 
 Application files: [Streamlit app](app.py) · [Model and scenario logic](wifi_model.py) · [Dependencies](requirements.txt).
 
-The application source is included; hosted deployment and end-to-end execution on the full dataset have not yet been verified. Dependency ranges are documented but an exact environment lock is outstanding.
+The application was successfully launched locally on the full dataset. A hosted Streamlit link is provided above; independent verification of public access and the hosted charts is outstanding. Dependency ranges are documented but an exact environment lock is outstanding.
 
 ## Business Objectives
 
